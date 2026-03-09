@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Matcha Boy</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+/* GALAXY BACKGROUND */
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 30% 30%, #0c0c1e, #000);
+  color:white;
+  overflow-x:hidden;
+  position: relative;
+}
+
+/* STARS */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 4s infinite alternate;
+}
+@keyframes twinkle {
+  0% { opacity:0.2; }
+  50% { opacity:1; }
+  100% { opacity:0.2; }
+}
+
+/* PAGES */
+.page {
+  display: none;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  flex-direction: column;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.page.active {
+  display: flex;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.container{
+  display:flex;
+  align-items:center;
+  gap:60px;
+  max-width:1200px;
+  flex-direction: column;
+}
+
+.textBox{ max-width:600px; }
+
+h1{
+  font-size:42px;
+  color:#7ED957;
+  margin-bottom:10px;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.5);
+  transition: transform 0.5s ease;
+}
+h1:hover{
+  transform: scale(1.05);
+}
+
+p{ font-size:18px; line-height:1.6; opacity:0.95; transition: transform 0.5s ease; }
+p:hover{ transform: scale(1.02); }
+
+button{
+  margin-top:25px;
+  padding:12px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+  background:#7ED957;
+  color:#111;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+button:hover{ transform:scale(1.05); background:#92ff6b; }
+
+.chill{ width:260px; position:fixed; right:40px; bottom:0; transition: transform 0.5s ease;}
+.chill:hover{ transform: translateY(-5px) scale(1.02); }
+
+.universe{
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  max-height: 60vh; /* fit inside viewport */
+  margin-top: 20px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+  object-fit: cover;
+}
+
+/* Universe page adjustments */
+.page:nth-child(2) .textBox {
+  max-width: 100%;       /* text can expand */
+  text-align: center;    /* center all text */
+}
+
+.page:nth-child(2) .textBox h1 {
+  white-space: nowrap;   /* heading on one line */
+  font-size: 36px;       /* scale to fit */
+  line-height: 1.2;
+}
+
+.page:nth-child(2) .textBox p {
+  white-space: normal;   /* allow wrapping */
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+/* Fun Facts */
+.fact{
+  background: rgba(27,27,27,0.9);
+  padding:16px;
+  margin-top:12px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.4s;
+  font-weight:bold;
+  text-align:center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+.fact:hover{
+  background: rgba(42,42,42,0.95);
+  transform:translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(0,255,0,0.5);
+}
+
+/* Fun fact pop effect */
+#factText {
+  margin-top:15px;
+  font-size:20px;
+  color:#fff200;
+  opacity:0;
+  transform: scale(0.9);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Quiz */
+.quizOption{
+  background: rgba(27,27,27,0.9);
+  padding:12px;
+  margin-top:10px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+  text-align:center;
+  font-weight:bold;
+}
+.quizOption:hover{
+  background: rgba(42,42,42,0.9);
+  transform:translateY(-2px) scale(1.02);
+}
+
+/* Ticket Page */
+.ticket-container{
+  border-radius:16px;
+  margin-top:20px;
+  width:400px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.ticket-container h2{
+  font-size:28px;
+  margin-bottom:10px;
+}
+.ticket-container p{
+  font-size:18px;
+  margin:5px 0;
+}
+#ticketImage{
+  margin-top:15px;
+  width:550px;
+  border-radius:16px;
+  box-shadow:0 10px 35px rgba(0,0,0,0.7);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+#ticketImage:hover{
+  transform: scale(1.05);
+  box-shadow:0 15px 45px rgba(0,0,0,0.8);
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+<div class="container">
+<div class="textBox">
+<h1>Hello Matcha Boy! 🍵✨</h1>
+<p>Today is March 10 — the day a legendary human appeared 😎</p>
+<p>So I made this little journey through the universe, facts, games, and surprises...</p>
+<button onclick="nextPage()">Start 🚀</button>
+</div>
+<img src="chill.png" class="chill">
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<div class="container">
+<div class="textBox">
+<h1>The Universe on March 10, 2000 🌌</h1>
+<p>Somewhere in the universe, galaxies were spinning, stars were exploding, and the cosmos was doing its thing.</p>
+<p>And on that exact day — March 10, 2000 — someone pretty special appeared on Earth.</p>
+<img src="galaxy.jpg" class="universe">
+<button onclick="nextPage()">Next ✨</button>
+</div>
+<img src="chill.png" class="chill">
+</div>
+</div>
+
+<!-- PAGE 3 FUN FACTS -->
+<div class="page">
+<div class="container">
+<div class="textBox">
+<h1>Fun Facts 💡</h1>
+<p>Click a card to reveal something cool:</p>
+<div class="fact" onclick="fact(1)">🎮 Mario Day</div>
+<div class="fact" onclick="fact(2)">📅 Friday Vibes</div>
+<div class="fact" onclick="fact(3)">🎬 Movie Moment</div>
+<div class="fact" onclick="fact(4)">🌍 Cosmic Personality</div>
+<p id="factText"></p>
+<button onclick="nextPage()">Next 🎮</button>
+</div>
+<img src="chill.png" class="chill">
+</div>
+</div>
+
+<!-- PAGE 4 QUIZ -->
+<div class="page">
+<div class="container">
+<div class="textBox">
+<h1>Birthday Quiz 🎵</h1>
+<p>Which song was huge around 2000?</p>
+<div class="quizOption" onclick="quiz(true)">🎤 Oops!... I Did It Again</div>
+<div class="quizOption" onclick="quiz(false)">💿 Baby One More Time</div>
+<div class="quizOption" onclick="quiz(false)">🎶 Bad Guy</div>
+<p id="quizResult" style="margin-top:15px; font-size:18px;"></p>
+<button onclick="nextPage()">Next 🎁</button>
+</div>
+<img src="chill.png" class="chill">
+</div>
+</div>
+
+<!-- PAGE 5 TICKET -->
+<div class="page">
+<div class="container">
+<div class="textBox">
+<h1>Your Gift 🎁</h1>
+<div class="ticket-container">
+<h2>🎫 Two Concert Tickets</h2>
+<p>Something special for you!</p>
+<img id="ticketImage" src="ticket.png" alt="Concert Ticket">
+</div>
+<button onclick="nextPage()">Reveal Final 🎉</button>
+</div>
+<img src="chill.png" class="chill">
+</div>
+</div>
+
+<!-- PAGE 6 FINAL -->
+<div class="page">
+<div class="container">
+<div class="textBox">
+<h1>Happy Birthday! 🎉</h1>
+<p>Congratulations Matcha Boy, you're awesome! 🥳</p>
+<p>You survived another year and gained +1 level in life.</p>
+<p>Now go enjoy your concert! ;)</p>
+</div>
+<img src="chill.png" class="chill">
+</div>
+</div>
+
+<script>
+// STARS
+for(let i=0;i<100;i++){
+  let star=document.createElement('div')
+  star.className='star'
+  let size=Math.random()*2+1
+  star.style.width=size+'px'
+  star.style.height=size+'px'
+  star.style.top=Math.random()*window.innerHeight+'px'
+  star.style.left=Math.random()*window.innerWidth+'px'
+  star.style.animationDuration=(Math.random()*3+2)+'s'
+  document.body.appendChild(star)
+}
+
+let pages=document.querySelectorAll(".page")
+let current=0
+let confettiInterval
+
+function nextPage(){
+  pages[current].classList.remove("active")
+  current++
+  if(current>=pages.length) current=pages.length-1
+  pages[current].classList.add("active")
+
+  if(confettiInterval) clearInterval(confettiInterval)
+
+  if(current===pages.length-1){
+    confettiInterval=setInterval(()=>{
+      confetti({
+        particleCount:10 + Math.floor(Math.random()*10),
+        startVelocity:30 + Math.random()*20,
+        spread:160,
+        origin:{x:Math.random(), y:0},
+        gravity:0.8,
+        ticks:300,
+        colors:['#FF3F8E','#04C2C9','#2E55C1','#FFC700','#7ED957','#FF6F00','#FF00FF'],
+        scalar:Math.random()*1.5+0.5,
+        drift:(Math.random()-0.5)*2,
+        shape: ['square','circle','triangle']
+      })
+    },60)
+  }
+}
+
+// Fun facts with pop effect
+function fact(n){
+  let text=""
+  if(n==1) text="🎮 March 10 is celebrated as Mario Day because MAR10 looks like MARIO."
+  if(n==2) text="📅 March 10, 2000 was a **fun Friday** — perfect day to start something epic!"
+  if(n==3) text="🎬 On this day, a cool movie premiered: Gladiator (2000) — Hollywood magic!"
+  if(n==4) text="🌍 People born on March 10 are said to be creative, curious, and slightly chaotic in the best way."
+  
+  let factText=document.getElementById("factText")
+  factText.style.opacity=0
+  factText.style.transform='scale(0.8)'
+  setTimeout(()=>{
+    factText.innerText=text
+    factText.style.opacity=1
+    factText.style.transform='scale(1)'
+  },200)
+}
+
+// Quiz
+function quiz(correct){
+  let result=document.getElementById("quizResult")
+  if(correct){
+    result.innerText="✅ Correct! 🎉"
+  } else {
+    result.innerText="❌ Wrong 😄 try again next time"
+  }
+}
+</script>
+
+</body>
+</html>
